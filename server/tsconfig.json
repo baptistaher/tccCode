@@ -4,7 +4,8 @@
 		"outDir": "dist/js",
 		"strict": true,
 		"lib": ["esnext"],
-		"esModuleInterop": true
+		"esModuleInterop": true,
+		"types": ["node", "jest"]
 	},
 	"typedocOptions": {
 		"entryPoints": ["src/server.ts"],
