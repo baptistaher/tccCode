@@ -53,14 +53,12 @@ public class ClientActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()){
-            case R.id.moveToEmployee:
-                Intent moveEmployeeIntent = new Intent(ClientActivity.this, EmployeeActivity.class);
-                startActivity(moveEmployeeIntent);
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+        if (item.getItemId() == R.id.moveToEmployee) {
+            Intent moveEmployeeIntent = new Intent(ClientActivity.this, EmployeeActivity.class);
+            startActivity(moveEmployeeIntent);
+            return true;
         }
+        return super.onOptionsItemSelected(item);
     }
 
     private void setClientData() {
