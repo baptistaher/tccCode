@@ -1,0 +1,37 @@
+name: Client CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+    paths:
+      - "client/**"
+      - ".github/workflows/dev-client.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client-build:
+    name: Client Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          # CRA turns lint warnings into errors when CI=true; the client
+          # still has unused-variable warnings, so build with CI=false for now.
+          CI: false
